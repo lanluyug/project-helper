@@ -31,6 +31,8 @@ public enum FunctionEnum {
     HTML_TO_PDF(6, "HTML转PDF", "输入完整HTML", YesOrNoEnum.NO, new HtmlToPdf6Fun()),
     IP_TO_REGION(7, "ip归属地查询",
             "例如输入：111.75.192.2", YesOrNoEnum.NO, new IpToRegion7Fun()),
+    AES_DECODE_MYSTEEL(8, "密码解密",
+            "", YesOrNoEnum.NO, new AesDecode8Fun()),
     ;
     /**
      * 8、cron表达式
