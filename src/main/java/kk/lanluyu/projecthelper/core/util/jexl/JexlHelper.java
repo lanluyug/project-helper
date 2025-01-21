@@ -59,7 +59,7 @@ public class JexlHelper {
     }
 
 
-    public void formulaCal(String formula, String fieldNameFinal, List<LinkedHashMap> jsonObjects) {
+    public void formulaCal(String formula, String fieldNameFinal, List<LinkedHashMap<String, Object>> jsonObjects) {
         String trueFormula = JexlFunctionEnum.getTrueFormula(formula);
 
         jsonObjects.parallelStream().forEach(map -> {
