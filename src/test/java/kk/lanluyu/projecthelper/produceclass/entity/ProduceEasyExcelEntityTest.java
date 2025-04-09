@@ -1,7 +1,7 @@
 package kk.lanluyu.projecthelper.produceclass.entity;
 
 import kk.lanluyu.projecthelper.core.util.TextUtils;
-import kk.lanluyu.projecthelper.function.impl.ProduceEasyExcelEntity3Fun;
+import kk.lanluyu.projecthelper.function.impl.executor.ProduceEasyExcelEntity3Fun;
 import kk.lanluyu.projecthelper.model.dto.RunDto;
 import kk.lanluyu.projecthelper.model.vo.RunVo;
 import org.junit.Test;

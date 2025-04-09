@@ -1,4 +1,4 @@
-package kk.lanluyu.projecthelper.function.impl;
+package kk.lanluyu.projecthelper.function.impl.executor;
 
 import kk.lanluyu.projecthelper.core.util.IpRegionUtils;
 import kk.lanluyu.projecthelper.function.HpExecutor;

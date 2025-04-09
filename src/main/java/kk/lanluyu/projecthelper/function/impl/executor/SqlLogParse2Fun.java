@@ -1,4 +1,4 @@
-package kk.lanluyu.projecthelper.function.impl;
+package kk.lanluyu.projecthelper.function.impl.executor;
 
 import kk.lanluyu.projecthelper.function.HpExecutor;
 import kk.lanluyu.projecthelper.model.dto.RunDto;

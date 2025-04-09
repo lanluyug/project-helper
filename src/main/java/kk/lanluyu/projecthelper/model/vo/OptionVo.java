@@ -26,7 +26,7 @@ public class OptionVo {
                 .filter(functionEnum -> functionEnum.getIsDelete().equals(YesOrNoEnum.NO))
                 .map( functionEnum -> {
                     OptionVo optionVo = new OptionVo();
-                    optionVo.setValue(functionEnum.getId());
+                    optionVo.setValue(functionEnum.ordinal());
                     optionVo.setLabel(functionEnum.getName());
                     optionVo.setDesc(functionEnum.getDesc());
                     return optionVo;

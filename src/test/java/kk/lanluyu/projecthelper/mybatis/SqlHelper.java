@@ -1,7 +1,7 @@
 package kk.lanluyu.projecthelper.mybatis;
 
 import kk.lanluyu.projecthelper.core.util.TextUtils;
-import kk.lanluyu.projecthelper.function.impl.SqlLogParse2Fun;
+import kk.lanluyu.projecthelper.function.impl.executor.SqlLogParse2Fun;
 import kk.lanluyu.projecthelper.model.dto.RunDto;
 import kk.lanluyu.projecthelper.model.vo.RunVo;
 import org.junit.Test;

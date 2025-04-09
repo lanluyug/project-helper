@@ -23,7 +23,7 @@ public class HpExecutorContext {
      */
     static {
         Arrays.stream(FunctionEnum.values()).forEach(functionEnum ->
-                FUNCTIONS.put(functionEnum.getId(), functionEnum));
+                FUNCTIONS.put(functionEnum.ordinal(), functionEnum));
     }
 
 
