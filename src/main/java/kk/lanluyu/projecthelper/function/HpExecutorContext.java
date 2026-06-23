@@ -27,7 +27,7 @@ public class HpExecutorContext {
     }
 
 
-    public static RunVo run(RunDto runDto){
+    public static RunVo run(RunDto runDto) throws Exception {
         return FUNCTIONS.get(runDto.getId()).getSingleExecutor().execute(runDto);
     }
 

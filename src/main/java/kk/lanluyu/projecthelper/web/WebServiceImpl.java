@@ -21,7 +21,7 @@ import java.util.List;
 public class WebServiceImpl implements WebService{
 
     @Override
-    public CommonResponse<RunVo> run(RunDto runDto) {
+    public CommonResponse<RunVo> run(RunDto runDto) throws Exception {
         log.info("参数信息：{}", JSON.toJSONString(runDto));
         return CommonResponse.success(HpExecutorContext.run(runDto));
     }

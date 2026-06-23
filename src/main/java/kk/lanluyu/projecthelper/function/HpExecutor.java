@@ -15,5 +15,5 @@ public interface HpExecutor {
      * @param runDto
      * @return {@link RunVo}
      */
-    RunVo execute(RunDto runDto);
+    RunVo execute(RunDto runDto) throws Exception;
 }

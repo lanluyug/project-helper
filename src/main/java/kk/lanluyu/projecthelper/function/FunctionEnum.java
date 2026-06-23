@@ -24,7 +24,7 @@ public enum FunctionEnum {
             , YesOrNoEnum.NO, new SqlLogParse2Fun()),
     PRODUCE_EASY_EXCEL_ENTITY("根据表头生成Easy Excel实体类",
             "输入一行表头，字段用制表符分隔；例如： 年份\t地区名称\t地区代码\t级别\t属省代码\t属省名称\t属市代码\t属市名称\t属县代码\t属县名称\t大中城市"
-            , YesOrNoEnum.NO, new ProduceEasyExcelEntity3Fun()),
+            , YesOrNoEnum.YES, new ProduceEasyExcelEntity3Fun()),
     FORMAT_TO_DATE("转换成时间格式",
             "例如输入：1600000000", YesOrNoEnum.NO, new FormatToDate4Fun()),
     PARSE_TO_TIMESTAMP("转换成时间戳",
@@ -37,6 +37,12 @@ public enum FunctionEnum {
     InfoTransformFun("EBC资讯获取日期和sign",
             "EBC资讯根据appSecret获取日期和sign，若不输入信息，则默认appSecret=F47E15A264BE464797DB732D181EC083",
             YesOrNoEnum.NO, new InfoTransformFun()),
+    URL_ENCODING("URL转义",
+            "输入字符串并转义，使其能成为URL中的某个参数的值", YesOrNoEnum.NO, new UrlEncoding9Fun()),
+    AES_ENCODING_MYSTEEL("密码加密",
+            "EBC密码加密", YesOrNoEnum.NO, new AesEncode10Fun()),
+    RANDOM_PASSWORD("随机密码生成",
+            "输入密码长度，生成指定长度的随机密码，包含大小写字母、数字和特殊字符，例如：16", YesOrNoEnum.NO, new RandomPasswordFun()),
     ;
     /**
      * 8、cron表达式

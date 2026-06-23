@@ -1,6 +1,7 @@
 package kk.lanluyu.projecthelper.core.util;
 
 import org.apache.commons.codec.binary.Base64;
+import org.dromara.hutool.crypto.digest.DigestUtil;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
@@ -15,6 +16,9 @@ public class AesEncodeUtil {
     private static final String SECRET_KEY_STR = "1234567123456789";
     private static final String AES = "AES";
 
+    private static final java.util.Base64.Encoder ENCODE = java.util.Base64.getEncoder();
+    private static final java.util.Base64.Decoder DECODER = java.util.Base64.getDecoder();
+
     // 使用AES密钥加密
     public static String encrypt(String plainText) throws Exception {
         Cipher cipher = Cipher.getInstance(AES);
@@ -22,7 +26,8 @@ public class AesEncodeUtil {
         SecretKeySpec keySpec = new SecretKeySpec(SECRET_KEY_STR.getBytes(), AES);
         cipher.init(Cipher.ENCRYPT_MODE, keySpec);
         byte[] encryptedBytes = cipher.doFinal(plainText.getBytes());
-        return Base64.encodeBase64URLSafeString(encryptedBytes);
+        byte[] encode = ENCODE.encode(encryptedBytes);
+        return new String(encode);
     }
 
     // 使用AES密钥解密

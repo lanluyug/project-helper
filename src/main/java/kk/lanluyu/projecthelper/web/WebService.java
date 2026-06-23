@@ -20,7 +20,7 @@ public interface WebService {
      * @param runDto
      * @return {@link CommonResponse}<{@link RunVo}>
      */
-    CommonResponse<RunVo> run(RunDto runDto);
+    CommonResponse<RunVo> run(RunDto runDto) throws Exception;
     CommonResponse<List<OptionVo>> listMode();
 
     void export(HttpServletResponse response, ExportDto exportDto);

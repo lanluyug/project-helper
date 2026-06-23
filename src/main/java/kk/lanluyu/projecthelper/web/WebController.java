@@ -22,7 +22,7 @@ public class WebController {
     private WebService webService;
 
     @PostMapping("run")
-    public CommonResponse<RunVo> run(@RequestBody RunDto runDto){
+    public CommonResponse<RunVo> run(@RequestBody RunDto runDto) throws Exception {
         return webService.run(runDto);
     }
 

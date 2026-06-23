@@ -5,6 +5,8 @@ import com.alibaba.excel.enums.CellExtraTypeEnum;
 import com.alibaba.excel.read.listener.PageReadListener;
 import kk.lanluyu.projecthelper.model.temp.ExcelDemo1;
 import lombok.extern.slf4j.Slf4j;
+
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
 @Slf4j
@@ -24,6 +26,7 @@ public class TempScriptServiceImpl {
         AtomicReference<String> lastSecondBreedId = new AtomicReference<>();
         AtomicReference<String> lastFirstPart = new AtomicReference<>();
         StringBuilder sb = new StringBuilder();
+        AtomicInteger count = new AtomicInteger(0);
         EasyExcel.read(fileName, ExcelDemo1.class, new PageReadListener<ExcelDemo1>(dataList -> {
             for (ExcelDemo1 demoData : dataList) {
                 if(demoData.getFirstBreed() != null) {
@@ -47,7 +50,9 @@ public class TempScriptServiceImpl {
                     demoData.setFirstPart(lastFirstPart.get());
                 }
 //                log.info("读取到一条数据{}", JSON.toJSONString(demoData));
-                sb.append("\n(\"")
+                sb.append("\nE")
+                        .append(count.getAndAdd(1))
+                        .append("(\"")
                         .append(demoData.getFirstBreed()).append("\",\"")
                         .append(demoData.getSecondBreed()).append("\",\"")
                         .append(demoData.getSecondBreedId()).append("\",\"")

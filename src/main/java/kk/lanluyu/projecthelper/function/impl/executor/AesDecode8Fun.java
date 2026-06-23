@@ -14,4 +14,8 @@ public class AesDecode8Fun implements HpExecutor {
         log.info(text);
         return new RunVo(text);
     }
+
+    public static void main(String[] args) {
+        System.out.println(AesEncodeUtil.decrypt("U8ddFMRCbJPDkR6MlqT/vw=="));
+    }
 }
