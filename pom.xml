@@ -8,7 +8,7 @@
     <name>project-helper</name>
     <description>project-helper</description>
     <properties>
-        <java.version>8</java.version>
+        <java.version>1.8</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <spring.boot.version>2.6.11</spring.boot.version>
@@ -16,7 +16,7 @@
         <hutool.version>6.0.0-M11</hutool.version>
         <easyexcel.version>3.3.4</easyexcel.version>
         <druid.version>1.2.22</druid.version>
-        <lombok.version>1.18.30</lombok.version>
+        <lombok.version>1.18.42</lombok.version>
         <powermock.version>2.0.9</powermock.version>
         <mybatis-plus.version>3.5.5</mybatis-plus.version>
         <velocity.version>2.3</velocity.version>
@@ -25,7 +25,11 @@
         <guava.version>33.1.0-jre</guava.version>
         <jakarta.version>2.2.3</jakarta.version>
         <fastjson2.version>2.0.48</fastjson2.version>
-        <maven-compiler-plugin.version>3.3</maven-compiler-plugin.version>
+        <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.5.3</maven-surefire-plugin.version>
+        <maven-antrun-plugin.version>3.1.0</maven-antrun-plugin.version>
+        <wisewe.version>1.7.0.RELEASE</wisewe.version>
+    <commonmark.version>0.18.2</commonmark.version>
     </properties>
     <dependencies>
         <dependency>
@@ -123,6 +127,23 @@
             <artifactId>jmockdata</artifactId>
             <version>4.3.0</version>
         </dependency>
+        <!-- 文档转换 word/excel/ppt/pdf/html -->
+        <dependency>
+            <groupId>cn.wisewe</groupId>
+            <artifactId>docx4j-wisewe-convert</artifactId>
+            <version>${wisewe.version}</version>
+        </dependency>
+        <!-- Markdown 解析 -->
+        <dependency>
+            <groupId>org.commonmark</groupId>
+            <artifactId>commonmark</artifactId>
+            <version>${commonmark.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.commonmark</groupId>
+            <artifactId>commonmark-ext-gfm-tables</artifactId>
+            <version>${commonmark.version}</version>
+        </dependency>
     </dependencies>
     <dependencyManagement>
         <dependencies>
@@ -200,6 +221,7 @@
     <repositories>
     </repositories>
     <build>
+        <finalName>project-helper</finalName>
         <pluginManagement>
             <plugins>
                 <plugin>
@@ -208,10 +230,13 @@
                     <configuration>
                         <source>${java.version}</source>
                         <target>${java.version}</target>
-                        <testSource>${java.version}</testSource>
-                        <testTarget>${java.version}</testTarget>
                     </configuration>
                     <version>${maven-compiler-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven-surefire-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.springframework.boot</groupId>
@@ -228,23 +253,95 @@
             </plugins>
         </pluginManagement>
         <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>repackage</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <includeSystemScope>true</includeSystemScope>
-                    <mainClass>kk.lanluyu.projecthelper.ProjectHelperApplication</mainClass>
-                </configuration>
-            </plugin>
-        </plugins>
+        <!-- 1. 普通JAR包（仅项目代码，不含依赖） -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-jar-plugin</artifactId>
+            <configuration>
+                <archive>
+                    <manifest>
+                        <mainClass>kk.lanluyu.projecthelper.ProjectHelperApplication</mainClass>
+                    </manifest>
+                </archive>
+            </configuration>
+        </plugin>
+        <!-- 2. 复制所有运行时依赖到 target/lib/ -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-dependency-plugin</artifactId>
+            <executions>
+                <execution>
+                    <id>copy-dependencies</id>
+                    <phase>package</phase>
+                    <goals>
+                        <goal>copy-dependencies</goal>
+                    </goals>
+                    <configuration>
+                        <outputDirectory>${project.build.directory}/lib</outputDirectory>
+                        <includeScope>runtime</includeScope>
+                        <excludeScope>provided</excludeScope>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+        <!-- 3. Spring Boot repackage（生成含 boot loader 的 fat JAR） -->
+        <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <executions>
+                <execution>
+                    <id>repackage</id>
+                    <phase>package</phase>
+                    <goals>
+                        <goal>repackage</goal>
+                    </goals>
+                </execution>
+            </executions>
+            <configuration>
+                <includeSystemScope>true</includeSystemScope>
+                <mainClass>kk.lanluyu.projecthelper.ProjectHelperApplication</mainClass>
+                <layout>ZIP</layout>
+            </configuration>
+        </plugin>
+        <!-- 4. 从 fat JAR 中提取 BOOT-INF/lib/ 到 target/lib/，然后删除
+             保留 spring-boot-loader 类在 JAR 内，使 java -jar 正常启动 -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-antrun-plugin</artifactId>
+            <version>${maven-antrun-plugin.version}</version>
+            <executions>
+                <execution>
+                    <id>thin-jar</id>
+                    <phase>package</phase>
+                    <goals>
+                        <goal>run</goal>
+                    </goals>
+                    <configuration>
+                        <target>
+                            <!-- 解压 JAR 到临时目录 -->
+                            <unzip src="${project.build.directory}/${project.build.finalName}.jar"
+                                   dest="${project.build.directory}/tmp-jar" />
+                            <!-- 把 BOOT-INF/lib/ 下的所有 JAR 移到 target/lib/ -->
+                            <copy todir="${project.build.directory}/lib" flatten="true">
+                                <fileset dir="${project.build.directory}/tmp-jar/BOOT-INF/lib" />
+                            </copy>
+                            <!-- 删除 BOOT-INF/lib 目录 -->
+                            <delete dir="${project.build.directory}/tmp-jar/BOOT-INF/lib" />
+                            <!-- 写入 loader.properties，让 PropertiesLauncher 加载外部 lib/ -->
+                            <echo file="${project.build.directory}/tmp-jar/loader.properties">loader.path=lib
+</echo>
+                            <!-- 删除原 JAR，重新打包 -->
+                            <delete file="${project.build.directory}/${project.build.finalName}.jar" />
+                            <zip destfile="${project.build.directory}/${project.build.finalName}.jar"
+                                 basedir="${project.build.directory}/tmp-jar" />
+                            <!-- 清理临时目录 -->
+                            <delete dir="${project.build.directory}/tmp-jar" />
+                        </target>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
     </build>
 
 </project>

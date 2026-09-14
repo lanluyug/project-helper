@@ -3,6 +3,7 @@ package kk.lanluyu.projecthelper.function;
 import kk.lanluyu.projecthelper.core.domain.YesOrNoEnum;
 import kk.lanluyu.projecthelper.function.impl.executor.*;
 import kk.lanluyu.projecthelper.function.impl.exporter.HtmlToPdf6Fun;
+import kk.lanluyu.projecthelper.function.impl.exporter.HtmlToWord13Fun;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -34,15 +35,13 @@ public enum FunctionEnum {
             "例如输入：111.75.192.2", YesOrNoEnum.NO, new IpToRegion7Fun()),
     AES_DECODE_MYSTEEL("密码解密",
             "", YesOrNoEnum.NO, new AesDecode8Fun()),
-    InfoTransformFun("EBC资讯获取日期和sign",
-            "EBC资讯根据appSecret获取日期和sign，若不输入信息，则默认appSecret=F47E15A264BE464797DB732D181EC083",
-            YesOrNoEnum.NO, new InfoTransformFun()),
     URL_ENCODING("URL转义",
             "输入字符串并转义，使其能成为URL中的某个参数的值", YesOrNoEnum.NO, new UrlEncoding9Fun()),
     AES_ENCODING_MYSTEEL("密码加密",
             "EBC密码加密", YesOrNoEnum.NO, new AesEncode10Fun()),
     RANDOM_PASSWORD("随机密码生成",
             "输入密码长度，生成指定长度的随机密码，包含大小写字母、数字和特殊字符，例如：16", YesOrNoEnum.NO, new RandomPasswordFun()),
+    HTML_TO_WORD("HTML转Word", "输入完整HTML或HTML片段", YesOrNoEnum.YES, new HtmlToWord13Fun()),
     ;
     /**
      * 8、cron表达式
