@@ -37,3 +37,9 @@ npm run build
 ```
 
 
+
+## 开源协议
+
+本项目基于 [Apache License 2.0](../LICENSE) 开源。
+
+前端部分基于 [vue-manage-system](https://github.com/lin-xin/vue-manage-system)（MIT License）二次开发，其许可证副本保留在 [LICENSE](./LICENSE) 中。

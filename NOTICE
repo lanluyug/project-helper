@@ -1,0 +1,10 @@
+project-helper
+Copyright 2026 zongzhihui
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+The frontend (project-helper-vue3) is based in part on vue-manage-system
+(https://github.com/lin-xin/vue-manage-system), Copyright (c) 2016-2023
+vue-manage-system, which is distributed under the MIT License. A copy of
+that license is retained in project-helper-vue3/LICENSE.
